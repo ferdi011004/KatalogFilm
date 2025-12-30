@@ -1,0 +1,22 @@
+package com.example.katalogfilm
+
+import android.os.Bundle
+import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+
+class FavoriteActivity : AppCompatActivity() {
+
+    private lateinit var recyclerFavorite: RecyclerView
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_favorite)
+
+        recyclerFavorite = findViewById(R.id.recyclerFavorite)
+        val favoriteList = intent.getParcelableArrayListExtra<Film>("favoriteList") ?: arrayListOf()
+
+        recyclerFavorite.layoutManager = GridLayoutManager(this, 2)
+        recyclerFavorite.adapter = FilmAdapter(favoriteList) {}
+    }
+}

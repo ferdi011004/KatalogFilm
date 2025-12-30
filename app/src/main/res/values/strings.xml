@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">KatalogFilm</string>
+    <string name="desc_poster">Poster film</string>
+    <string name="desc_favorite">Tombol favorit</string>
+</resources>
